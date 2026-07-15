@@ -144,9 +144,37 @@ codesign --force --deep --sign - "$UNI" >/dev/null 2>&1 || true
 rm -rf "$OUT/publish-osx-arm64" "$OUT/publish-osx-x64"
 
 echo "==> release zip"
+STAGE="$OUT/zip-stage/$EXECUTABLE"
+rm -rf "$OUT/zip-stage"
+mkdir -p "$STAGE"
+cp -R "$UNI" "$STAGE/"
+cat > "$STAGE/처음 실행 방법 (Read me first).txt" <<'TXT'
+P-Edu-Launcher for macOS — 처음 실행 방법 / First run
+
+[한국어]
+1. P-Edu-Launcher-universal.app 을 원하는 곳(예: 응용 프로그램)으로 옮깁니다.
+2. 앱을 "우클릭 → 열기"로 실행합니다. (더블클릭하면 macOS가 처음에 차단할 수 있습니다.)
+3. "열기" 버튼이 없으면: 시스템 설정 → 개인정보 보호 및 보안 → 맨 아래 "확인 없이 열기"를
+   누른 뒤 다시 실행합니다.
+   또는 터미널에서:  xattr -cr P-Edu-Launcher-universal.app
+4. 실행하면 Dock에는 나타나지 않습니다. 화면 맨 위 메뉴 막대의 아이콘에 마우스를
+   올리면 런처가 나타납니다.
+
+[English]
+1. Move P-Edu-Launcher-universal.app anywhere you like (e.g. Applications).
+2. Launch it with "right-click → Open" (a plain double-click may be blocked at first).
+3. If there is no "Open" button: System Settings → Privacy & Security → click
+   "Open Anyway" at the bottom, then launch again.
+   Or from a terminal:  xattr -cr P-Edu-Launcher-universal.app
+4. The app does not appear in the Dock. Hover the icon in the menu bar at the
+   top of the screen and the launcher will appear.
+
+Apple Silicon + Intel universal · MIT License · https://github.com/Pius2026/P-Edu-Launcher
+TXT
 ZIP="$SCRIPT_DIR/artifacts/$EXECUTABLE-universal-macos.zip"
 rm -f "$ZIP"
-ditto -c -k --keepParent "$UNI" "$ZIP"
+ditto -c -k --keepParent "$STAGE" "$ZIP"
+rm -rf "$OUT/zip-stage"
 
 echo ""
 echo "Done:"
