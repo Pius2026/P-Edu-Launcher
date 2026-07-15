@@ -6,21 +6,9 @@
 /plans/
 /work.md
 
-# User-specific exported layouts and local paths
-/저장된 설정/
-
-# Backups, publish output, and private distribution bundles
-/backup/
+# Build output and distribution bundles
 /artifacts/
-/메일전송_패키지/
-/P-Edu-Launcher - noclick.lnk
-/P-Edu-Launcher.exe
-/P-Edu-Launcher.dll
-/P-Edu-Launcher.pdb
-/P-Edu-Launcher.deps.json
-/P-Edu-Launcher.runtimeconfig.json
-
-# .NET build and test output
+/backup/
 **/[Bb]in/
 **/[Oo]bj/
 **/TestResults/
@@ -31,6 +19,10 @@ coverage/
 coverage.*
 *.pdb
 *.cache
+*.zip
+
+# User-specific exported layouts and local paths
+/저장된 설정/
 
 # IDE settings
 .vs/
@@ -46,7 +38,6 @@ coverage.*
 *.dmp
 *.log
 *.tmp
-*.zip
 
 # Operating-system metadata
 .DS_Store

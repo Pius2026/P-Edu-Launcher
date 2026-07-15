@@ -213,96 +213,40 @@ public sealed class LauncherItem : INotifyPropertyChanged
 
 	public static LauncherItemKind DetectKind(string targetPath)
 	{
-		if (Uri.TryCreate(targetPath, UriKind.Absolute, out Uri? uri) && (string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)))
+		if (Uri.TryCreate(targetPath, UriKind.Absolute, out Uri uri) && (string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase) || string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)))
 		{
 			return LauncherItemKind.Site;
+		}
+		string extension = Path.GetExtension(targetPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)).ToLowerInvariant();
+		// macOS applications are folders ending in .app, so this check must precede the
+		// plain-folder check.
+		if (extension == ".app")
+		{
+			return LauncherItemKind.Program;
 		}
 		if (Directory.Exists(targetPath))
 		{
 			return LauncherItemKind.Folder;
 		}
-		string text = Path.GetExtension(targetPath).ToLowerInvariant();
-		if (text == null)
+		switch (extension)
 		{
-			goto IL_00b4;
-		}
-		if (string.Equals(text, ".url", StringComparison.OrdinalIgnoreCase))
-		{
-			return LauncherItemKind.Site;
-		}
-		int length = text.Length;
-		if (length != 4)
-		{
-			if (length != 10 || !(text == ".appref-ms"))
-			{
-				goto IL_00b4;
-			}
-		}
-		else
-		{
-			switch (text[2])
-			{
-			case 'n':
-				if (text == ".lnk")
-				{
-					goto IL_0096;
-				}
-				goto IL_00b4;
-			case 'r':
-				if (text == ".url")
-				{
-					goto IL_0096;
-				}
-				goto IL_00b4;
-			case 'x':
-				break;
-			case 'o':
-				goto IL_00a7;
-			default:
-				goto IL_00b4;
-			case 's':
-				goto IL_00b6;
-			case 'a':
-				goto IL_00c5;
-			case 'm':
-				goto IL_00d4;
-				IL_0096:
+			case ".url":
+			case ".webloc":
+				return LauncherItemKind.Site;
+			case ".lnk":
+			case ".appref-ms":
 				return LauncherItemKind.Shortcut;
-			}
-			if (!(text == ".exe"))
-			{
-				goto IL_00b4;
-			}
+			case ".exe":
+			case ".com":
+			case ".msi":
+			case ".bat":
+			case ".cmd":
+			case ".command":
+			case ".tool":
+				return LauncherItemKind.Program;
+			default:
+				return LauncherItemKind.File;
 		}
-		goto IL_00e1;
-		IL_00a7:
-		if (!(text == ".com"))
-		{
-			goto IL_00b4;
-		}
-		goto IL_00e1;
-		IL_00b4:
-		return LauncherItemKind.File;
-		IL_00b6:
-		if (!(text == ".msi"))
-		{
-			goto IL_00b4;
-		}
-		goto IL_00e1;
-		IL_00c5:
-		if (!(text == ".bat"))
-		{
-			goto IL_00b4;
-		}
-		goto IL_00e1;
-		IL_00d4:
-		if (!(text == ".cmd"))
-		{
-			goto IL_00b4;
-		}
-		goto IL_00e1;
-		IL_00e1:
-		return LauncherItemKind.Program;
 	}
 
 	private static string GetKindDisplayName(LauncherItemKind kind)

@@ -1,27 +1,24 @@
 * text=auto
 
-*.cs text eol=crlf
-*.csproj text eol=crlf
-*.sln text eol=crlf
-*.props text eol=crlf
-*.targets text eol=crlf
-*.ps1 text eol=crlf
-*.cmd text eol=crlf
-*.bat text eol=crlf
+# macOS project: keep every text file LF (a CRLF shebang breaks zsh scripts,
+# and the .app is built on macOS only)
+*.cs text eol=lf
+*.csproj text eol=lf
+*.sln text eol=lf
+*.props text eol=lf
+*.targets text eol=lf
+*.sh text eol=lf
+*.plist text eol=lf
 
 *.md text eol=lf
 *.json text eol=lf
 *.yml text eol=lf
 *.yaml text eol=lf
 
-*.baml binary
+*.icns binary
 *.ico binary
 *.png binary
 *.jpg binary
 *.jpeg binary
 *.gif binary
-*.exe binary
-*.dll binary
-*.pdb binary
 *.zip binary
-*.lnk binary

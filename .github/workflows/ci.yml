@@ -9,8 +9,8 @@ permissions:
 
 jobs:
   build-and-test:
-    runs-on: windows-latest
-    timeout-minutes: 15
+    runs-on: macos-latest
+    timeout-minutes: 20
 
     steps:
       - name: Check out source
@@ -31,3 +31,6 @@ jobs:
 
       - name: Test
         run: dotnet test P-Edu-Launcher.sln -c Release --no-build --logger "console;verbosity=normal"
+
+      - name: Build universal app bundle
+        run: ./build-macos.sh
